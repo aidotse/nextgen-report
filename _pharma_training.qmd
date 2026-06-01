@@ -72,7 +72,7 @@ $$L = -\frac{1}{n} \sum_{i=1}^{n} \log \frac{e^{\text{sim}(a_i, p_i) / \tau}}{\s
 
 The Cached GIST Embed Loss addresses two core issues with MNRL / InfoNCE. First, instead of matching every anchor to every other anchor’s positive / negative as a negative, it filters out the bad matches with the help of a "guide model". The second improvement builds on the observation that unlike in supervised learning, contrastive learning generally improves when the batch size is large, see below. Large batches can be broken down and processed as mini batches without changing the mathematical result, but at the cost of additional latency.   
 
-::: {#fig-concept}
+::: {#fig-gist}
 
 ::: {.content-visible when-format="html"}
 ![](assets/gist.svg){.light width=90%}

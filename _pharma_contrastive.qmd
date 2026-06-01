@@ -4,7 +4,7 @@ When training Sentence Transformer models using a cached loss function (e.g., `C
 
 These loss functions use an algorithm called **GradCache**, which decouples the mathematical "hardness" of the contrastive task from the physical VRAM limits of the hardware. It does this by introducing a second batch size (`mini_batch_size`) separate from the otherwise "global" batch size `per_device_train_batch_size`. The idea is to split up the computation of the loss gradient with respect to the model weights by caching loss gradients with respect to activations. For example, CachedGISTEmbedLoss works like this:
 
-::: {#fig-concept}
+::: {#fig-cached}
 
 ::: {.content-visible when-format="html"}
 ![](assets/cached.svg){.light width=90%}
