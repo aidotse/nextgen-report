@@ -8,7 +8,7 @@ This project resulted in a number of output artifacts, including a codebase span
 
 - [nextgen-train](https://gitlab.mgmt.ai.se/nextgeninfra/nextgen-train) - This repository contains the code for the pharmaceutical Q/A use case. It imports and leverages `nextgen-framework` as a dependency, and is meant to show users an example of how this is done in a practical way. More generally, this repository is meant to validate our claims regarding the usability and practicality of this learning framework. 
 
-- [MISSING REPO](www.google.com) - A repository containing performance evaluation tools for the RAG system built for the pharmaceutical Q/A use case. It "imports" embedding models finetuned using the (federated) logic from the two preceding repositories and assess their impact on the wider RAG system.
+- [nextgen-rag-eval](https://github.com/aidotse/nextgen-rag-eval) - A repository containing performance evaluation tools for the RAG system built for the pharmaceutical Q/A use case. It "imports" embedding models finetuned using the (federated) logic from the two preceding repositories and assess their impact on the wider RAG system.
 
 
 #### Data
