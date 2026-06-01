@@ -28,15 +28,15 @@
 ```{=html}
 <div style="margin-top: 2em;">
   <div style="display: flex; align-items: center; gap: 0.6em; font-size: 0.95em;">
-    <div style="background-color: #f0f0f0; padding: 5px 10px; border-radius: 6px;">
-      <a href="https://www.linkedin.com/in/rasmusmarak/" style="font-weight: bold; text-decoration: none; color: inherit;">Rasmus Maråk</a>
+    <div class="author-box">
+      <a href="[https://www.linkedin.com/in/rasmusmarak/](https://www.linkedin.com/in/rasmusmarak/)" style="font-weight: bold; text-decoration: none; color: inherit;">Rasmus Maråk</a>
     </div>
-    <div style="color: #555;">
+    <div style="color: var(--text-main);">
       ML Engineer, AI Sweden
     </div>
   </div>
   
-  <div style="border-top: 1.5px solid #c8c8c8; margin-top: 1.2em; margin-bottom: 4em; width: 100%;"></div>
+  <div class="divider-line"></div>
 </div>
 ```
 :::
@@ -96,7 +96,7 @@ Depending on how data is distributed across clients, FL is often categorized int
 - **Vertical FL** – Clients share different features of the same population.
 - **Federated Transfer Learning** – Used when both features and samples differ significantly between clients.
 
-  ![Two common data partition structures for federated learning. (Source: [https://doi.org/10.48550/arXiv.2107.03428](https://doi.org/10.48550/arXiv.2107.03428))](assets/fl.png)
+  ![Two common data partition structures for federated learning. (Source: [https://doi.org/10.48550/arXiv.2107.03428](https://doi.org/10.48550/arXiv.2107.03428))](assets/fl.png){.light-island width=100%}
 
 In this report, we focus primarily on horizontal FL.
 

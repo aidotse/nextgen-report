@@ -72,8 +72,20 @@ $$L = -\frac{1}{n} \sum_{i=1}^{n} \log \frac{e^{\text{sim}(a_i, p_i) / \tau}}{\s
 
 The Cached GIST Embed Loss addresses two core issues with MNRL / InfoNCE. First, instead of matching every anchor to every other anchor’s positive / negative as a negative, it filters out the bad matches with the help of a "guide model". The second improvement builds on the observation that unlike in supervised learning, contrastive learning generally improves when the batch size is large, see below. Large batches can be broken down and processed as mini batches without changing the mathematical result, but at the cost of additional latency.   
 
+::: {#fig-concept}
 
-![Negative selection for CachedGISTEmbedLoss (left) and MNRL (right)](assets/gist.png)
+::: {.content-visible when-format="html"}
+![](assets/gist.svg){.light width=90%}
+![](assets/gist-dark.svg){.dark width=90%}
+:::
+
+::: {.content-visible when-format="typst"}
+![](assets/gist.svg){width=90%}
+:::
+
+Negative selection for CachedGISTEmbedLoss (left) and MNRL (right)
+:::
+
 
 
 It is important to note that this caching mechanism is unlike the effect of setting `gradient_accumulation_steps` > 1. Fundamentally, and unlike supervised learning, *the loss function itself is a function of the batch size*. Therefore, in contrastive learning:
@@ -125,7 +137,7 @@ source .env && ./scripts/run_amd_dev.sh amd-env:latest 0 python scripts/run_next
 
 Our general logging strategy for federated learning is therefore as follows: Logging happens on the per-node level. All runs share the same global run name, which can be either be given by the user or auto-generated if no name is provided. To differentiate runs with the same name in the backend, we also attach a node-ID tag to each run to identify the responsible node in each case, see @fig-mlflow. For each experiment run, we log all metrics returned by the configured evaluators (see below), as well as all the metadata and hyperparameters required to reproduce the run from scratch.
 
-![Example experiment run UI using MLFlow Tracking](assets/mlflow5.png){#fig-mlflow width=100%}
+![Example experiment run UI using MLFlow Tracking](assets/mlflow5.png){#fig-mlflow .auto-invert width=100%}
 
 
 #### Compute

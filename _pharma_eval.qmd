@@ -32,7 +32,9 @@ This correlation answers a critical sanity-check question: *Do the model's simil
 We derive 1952 questions from over 500 medicines found in the [EMA dataset](https://www.ema.europa.eu/en/medicines/download-medicine-data). Each question features 4 multiple-choice alternatives generated with strict plausibility instructions; this design prevents the correct answer from being deduced through formatting inconsistencies or obvious semantic clues. The downstream model is then tasked with selecting a response, and a simple accuracy metric is used to quantify the result (random guessing baseline = 25%). Throughout all experiments we fix `top_k=5`, i.e. we take the 5 most similar embeddings from the entire EMA dataset into the model context window. The prompt to the downstream model is simple:
 
 ::: {.prompt-box}
-Use the context below to answer the question. Answer with only the letter of the correct choice (A, B, C, or D).
+Use the context below to answer the question. 
+
+Answer with only the letter of the correct choice (A, B, C, or D).
 
 Context: {context}
 
@@ -58,7 +60,6 @@ Lactic acidosis is a rare, but serious, metabolic complication that can occur du
 :::
 
 ::: {.quiz-card}
-[Options]{.label-dark}
 
 ::: {.mcq-option}
 **Option A** Hypoglycemia

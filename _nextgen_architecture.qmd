@@ -1,6 +1,18 @@
 ### Architecture and Basic Concepts
 
-![Architecture of the NextGen Framework](assets/nextgen-framework.svg){#fig-nextgen width=100%}
+::: {#fig-nextgen}
+
+::: {.content-visible when-format="html"}
+![](assets/nextgen-framework.svg){.light width=100%}
+![](assets/nextgen-framework-dark.svg){.dark width=100%}
+:::
+
+::: {.content-visible when-format="typst"}
+![](assets/nextgen-framework.svg){width=100%}
+:::
+
+Architecture of the NextGen Framework
+:::
 
 The choice of architecture presented in @fig-nextgen is heavily informed by the requirements introduced in the introductory section of this report. These requirements strongly point in the direction of security, transparency, and modularity (e.g. for redundancy) suitable for enterprise deployments. A successful architecture must effectively address two main concepts: 1) the node deployment pattern (i.e. the lifecycle management of client and server nodes, where they run and how), and 2) the communication pattern (how these deployed nodes communicate with each other). We outline the conceptual design of these patterns below, followed by their practical software implementation.
 
@@ -46,7 +58,10 @@ Authorization is controlled via the environment variables `MLFLOW_TRACKING_URL` 
 
 The Gitlab model registry relies on semantic model versioning, which we adapt to track federated model versions across sets of clients. We manually build model version numbers using the following semantics:
 
-    {global model version}.{client_id}.{local model version}
+::: {.prompt-box}
+
+{global model version}.{client_id}.{local model version}
+:::
 
 For example, a version tag of `1.2.3` corresponds to a model that has gone through global aggregation once (1), is currently being trained further at client with ID 2, and at that client, has a local version number of 3 (for example, after training 3 epochs locally). Some tags have special meanings. For example, a version tag of `2.0.0` corresponds to the model at the master node after 2 aggregation rounds from clients. Likewise, a version tag of `0.0.0` represents a fresh model for which training has yet to begin.
 

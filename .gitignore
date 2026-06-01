@@ -2,13 +2,11 @@
 # Quarto & Pandoc
 # -------------------------------------------------------------------
 # Ignore Quarto's internal state and project cache
+# Quarto generated output
+_site/
 .quarto/
-
-# Ignore generated dependency folders (e.g., report_files/)
-*_files/
-
-# Ignore execution cache (if you ever use Python/R code chunks)
 *_cache/
+*_files/
 
 # -------------------------------------------------------------------
 # Build Artifacts

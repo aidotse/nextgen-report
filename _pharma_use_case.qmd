@@ -18,7 +18,7 @@ I currently take medicines A, B, and C. I am planning to start medicine D. Are t
 
 ### Implementation Plan
 
-![AstraZeneca Pharmaceutical Pamphlets RAG](assets/az2.svg){#fig-az width=100%}
+![AstraZeneca Pharmaceutical Pamphlets RAG](assets/az2.svg){#fig-az .light-island width=100%}
 
 A typical RAG system is composed of two distinct models: an embedding model, which projects offline documents and live user queries into a shared latent space to retrieve relevant information via similarity search, and a conversational LLM (the generator), which receives the retrieved text context to formulate a grounded, natural-language response. Rather than focusing on fine-tuning the downstream generative model—which risks catastrophic forgetting and damaging its general reasoning or conversational abilities without careful instruction re-tuning—this project focuses on the highly impactful but underexplored area of fine-tuning the embedding model itself. By training the embedding model specifically on pharmaceutical data and clinical nuances, the goal is to achieve better spatial separation and clustering in the latent space. This fundamentally improves the quality and relevance of the retrieved data, allowing the downstream generator to cite and refer to highly accurate passages in medical leaflets. 
 
