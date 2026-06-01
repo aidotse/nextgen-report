@@ -101,17 +101,17 @@ Homogeneous FL baseline and full heterogeneous FL setups. All FL experiments use
 
 #### Small Model and In-Batch Negatives
 
-We present results analogous to the previous section, but for in-batch negatives rather than mined hard negatives. @fig-inbatch1 shows the best runs across all setups. Performance drops significantly in comparison to hard negatives, as expected. Furthermore, we see the same ~2 point performance penalty of homogeneous FL as before, as well as the major retrieval performance drop when using heterogeneous compute.
+We present results analogous to the previous section, but for in-batch negatives rather than mined hard negatives. @fig-inbatch1 shows the best runs across all setups. Performance drops significantly in comparison to hard negatives, as expected. Furthermore, we see the same ~2 point performance penalty of homogeneous FL as before, as well as the major retrieval performance drop when using heterogeneous compute. The RAG performance remains robust to the use of heterogeneous compute, however a clear correlation is not visible.
 
 ::: {#fig-inbatch1}
 
 | Run | Mode | Config | Compute | MRR@10 | $\rho$ STS-B | RAG |
 |:--- |:--- |:--- |:--- |:--- |:--- |:--- |
-| **`perfect-coucal`** | Single | MNRL BS-8192 LR-6e-3 | 1x-Gaudi2 | [0.741]{style="color: green; font-weight: bold;"} | **0.639** | **xx** |
-| **`thistle-jackal`** | DDP | MNRL BS-8192 LR-1.7e-3 | 2x-Gaudi2 | [0.741]{style="color: green; font-weight: bold;"} | **0.696** | **xx** |
-| **`capable-chicken`** | FL (LR-Stretch) | MNRL BS-8192 LR-1.7e-3 | 2x-Gaudi2 | **0.725** | **0.719** | **xx** |
-| **`tough-mushroom`** | FL (LR-Stretch) | **Gaudi2:** MNRL BS-8192 LR-1.7e-3 **AMD**: CachedGIST MBS-256 BS-8192 LR-1.7e-3 | 2x-Gaudi2 1x-AMD | **0.622** | **0.782** | **xx** |
-| **`mini-bullmastiff`** | FL (LR-Stretch) | **Gaudi2:** MNRL BS-8192 LR-1.7e-3 **AMD**: CachedGIST MBS-256 BS-8192 LR-1.7e-3 **A100**: CachedGIST MBS-256 BS-2048 LR-4.25e-4 | 2x-Gaudi2 1x-AMD 1x-A100 | **0.631** | [0.806]{style="color: green; font-weight: bold;"} | **xx** |
+| **`perfect-coucal`** | Single | MNRL BS-8192 LR-6e-3 | 1x-Gaudi2 | [0.741]{style="color: green; font-weight: bold;"} | **0.639** | **69.62** |
+| **`thistle-jackal`** | DDP | MNRL BS-8192 LR-1.7e-3 | 2x-Gaudi2 | [0.741]{style="color: green; font-weight: bold;"} | **0.696** | **84.79** |
+| **`capable-chicken`** | FL (LR-Stretch) | MNRL BS-8192 LR-1.7e-3 | 2x-Gaudi2 | **0.725** | **0.719** | **81.81** |
+| **`tough-mushroom`** | FL (LR-Stretch) | **Gaudi2:** MNRL BS-8192 LR-1.7e-3 **AMD**: CachedGIST MBS-256 BS-8192 LR-1.7e-3 | 2x-Gaudi2 1x-AMD | **0.622** | **0.782** | **77.10** |
+| **`mini-bullmastiff`** | FL (LR-Stretch) | **Gaudi2:** MNRL BS-8192 LR-1.7e-3 **AMD**: CachedGIST MBS-256 BS-8192 LR-1.7e-3 **A100**: CachedGIST MBS-256 BS-2048 LR-4.25e-4 | 2x-Gaudi2 1x-AMD 1x-A100 | **0.631** | [0.806]{style="color: green; font-weight: bold;"} | [84.99]{style="color: green; font-weight: bold;"} |
 
 
 : {tbl-colwidths="[12, 15, 27, 15, 12, 15, 4]"}
@@ -122,17 +122,17 @@ Best single, 2-HPU, and FL (homogeneous and heterogeneous) runs for in-batch neg
 
 #### Larger Model and Hard Negatives
 
-Finally, we present results for mined hard negatives and the larger, more modern embedding model `bge-small-en-v1.5`. @fig-hardneg1 shows the best runs across all setups. The general patterns from previous experiments can also be seen here. Interestingly, the smaller, simpler model outperforms the larger one, despite our training curves showing convergence after 9 epochs / federation rounds. This suggests that highly optimized modern models like BGE may be less malleable to simple contrastive fine-tuning on narrow domain data compared to older, simpler architectures, likely requiring more sophisticated regularized tuning to prevent manifold disruption.
+Finally, we present results for mined hard negatives and the larger, more modern embedding model `bge-small-en-v1.5`. @fig-hardneg1 shows the best runs across all setups. The general patterns from previous experiments can also be seen here. Interestingly, the smaller, simpler model outperforms the larger one, despite our training curves showing convergence after 9 epochs / federation rounds. This suggests that highly optimized modern models like BGE may be less malleable to simple contrastive fine-tuning on narrow domain data compared to older, simpler architectures, likely requiring more sophisticated regularized tuning to prevent manifold disruption. Inspecting the RAG scores, we see that in comparison to the in-batch negative setup, we once again achieve stronger results here, comparable to the the same experiment with a smaller model; this suggests that the quality of the negatives plays a more important role than the actual model itself.
 
 ::: {#fig-hardneg1}
 
 | Run | Mode | Config | Compute | MRR@10 | $\rho$ (STS-B) | RAG |
 |:--- |:--- |:--- |:--- |:--- |:--- |:--- |
-| **`authentic-salmon`** | Single | MNRL BS-7168 LR-1e-3 | 1x-Gaudi2 | [0.81]{style="color: green; font-weight: bold;"} | **0.74** | **xx** |
-| **`loud-wrasse`** | DDP | MNRL BS-7168 LR-2e-3 | 1x-Gaudi2 | **0.807** | **0.706** | **xx** |
-| **`crouching-echidna`** | FL (LR-Stretch) | MNRL BS-7168 LR-2e-3 | 2x-Gaudi2 | **0.78** | **0.735** | **xx** |
-| **`humongous-pogona`** | FL (LR-Stretch) | **Gaudi2:** MNRL BS-7168 LR-5e-4 **AMD**: CachedGIST MBS-256 BS-7168 LR-5e-4 | 2x-Gaudi2 1x-AMD | **0.731** | **0.873** | **xx** |
-| **`groovy-skylark`** | FL (LR-Stretch) | **Gaudi2:** MNRL BS-7168 LR-2e-4 **AMD**: CachedGIST MBS-256 BS-7168 LR-2e-4 **A100**: CachedGIST MBS-256 BS-2048 LR-2e-4 | 2x-Gaudi2 1x-AMD 1x-A100 | **0.716** | [0.889]{style="color: green; font-weight: bold;"} | **xx** |
+| **`authentic-salmon`** | Single | MNRL BS-7168 LR-1e-3 | 1x-Gaudi2 | [0.81]{style="color: green; font-weight: bold;"} | **0.74** | [92.57]{style="color: green; font-weight: bold;"} |
+| **`loud-wrasse`** | DDP | MNRL BS-7168 LR-2e-3 | 1x-Gaudi2 | **0.807** | **0.706** | **91.50** |
+| **`crouching-echidna`** | FL (LR-Stretch) | MNRL BS-7168 LR-2e-3 | 2x-Gaudi2 | **0.78** | **0.735** | **91.03** |
+| **`humongous-pogona`** | FL (LR-Stretch) | **Gaudi2:** MNRL BS-7168 LR-5e-4 **AMD**: CachedGIST MBS-256 BS-7168 LR-5e-4 | 2x-Gaudi2 1x-AMD | **0.731** | **0.873** | **85.04** |
+| **`groovy-skylark`** | FL (LR-Stretch) | **Gaudi2:** MNRL BS-7168 LR-2e-4 **AMD**: CachedGIST MBS-256 BS-7168 LR-2e-4 **A100**: CachedGIST MBS-256 BS-2048 LR-2e-4 | 2x-Gaudi2 1x-AMD 1x-A100 | **0.716** | [0.889]{style="color: green; font-weight: bold;"} | **87.24** |
 
 
 : {tbl-colwidths="[12, 15, 25, 15, 12, 17, 4]"}
