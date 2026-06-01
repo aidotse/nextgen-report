@@ -1,6 +1,8 @@
 One of the clearest tendencies in LLM development has been the consolidation of high performance models in the hands of only a very few large organizations. Investment requirements have kept increasing in order to keep up with Chinchilla [@hoffmann2022trainingcomputeoptimallargelanguage] and post-Chinchilla (test-time scaling, e.g. [@snell2024scalingllmtesttimecompute]) scaling laws of model performance, while the scale-up effects of infrastructure buildout, along with leaps in low level engineering advances, have resulted in a situation quite characteristic of the early stages of any new technology innovation: large performance increases are tied with a superlinear drop in cost to achieve that performance. @fig-cost below visualizes model performance of 3 different model tiers against the cost per million tokens (on a log scale). Historically, the democratization of such high-tier cognitive capability has no precedent; access to e.g. expert-level reasoning and coding capabilities has never been available to industry and the general public at such a radically reduced price point.
 
-![Source: Ethan Mollick, oneusefulthing.org [@cost2025]](assets/cost.jpg){#fig-cost width=90%}
+
+![Source: Ethan Mollick, oneusefulthing.org [@cost2025]](assets/cost.jpg){.light-island #fig-cost width=90%}
+
 
 The downstream effects in industry are profound. The data in @fig-metrics from [@rampAI2026] shows a drastic increase in adoption of paid subscriptions to AI-based services as the above, coupled with high retention rates and a continued exponential projected growth in the investment for AI software products. This speaks in favor of a general trend toward AI as a commodity consolidated around a handful of AI-first companies. And yet, moving into 2026 there is sufficient evidence to show other tendencies that run counter to this picture of the scale-economics of the AI adoption, which we now look at in more detail.
 
@@ -74,7 +76,8 @@ The discussion on the drawbacks of fine-tuning / specializing an off-the-shelf g
 
 In terms of LM-based generalist models, open source offerings have traditionally tracked the performance of closed-source, proprietary models quite closely, with a gap on the scale of months rather than years in many domains. Since 2025, Chinese open source models have scored increasingly well across several model benchmarks, and though care should be taken to investigate the permissiveness of open source licenses in general, the fact remains that for several tasks, open source alternatives can now directly compete with closed source models from Western companies. At the time of writing, [@benchmarks2026] reports Kimi K2.6, MiMo-V2.5-Pro, DeepSeek V4 Pro (Max) and GLM-5.1 in places 5, 6, 11, 12 on the Artificial Analysis Intelligence Index (*"Artificial Analysis Intelligence Index v4.0 includes: GDPval-AA, 𝜏²-Bench Telecom, Terminal-Bench Hard, SciCode, AA-LCR, AA-Omniscience, IFBench, Humanity's Last Exam, GPQA Diamond, CritPt"*), trailing only a couple of points behind GPT-5.5(xhigh), Claude Opus 4.76 (max), Gemini 3.1 Pro Preview, and GPT-5.4(xhigh). The same models score competitively in places 7,4,5,6 on the Artificial Analysis Agentic Index (*"Represents the average of agentic capabilities benchmarks in the Artificial Analysis Intelligence Index (GDPval-AA, 𝜏²-Bench Telecom)"*). This example further cements the idea that at least partial independence from closed source LM-based generalists is indeed possible for several tasks.
 
-![[Artificial Analysis Intelligence Index by Open Weights / Proprietary](https://artificialanalysis.ai/?intelligence=agentic-index&intelligence-category=open-weights-vs-proprietary), 6.05.2026](assets/benchmarks.png){#fig-benchmarks width=100%}
+
+![[Artificial Analysis Intelligence Index by Open Weights / Proprietary](https://artificialanalysis.ai/?intelligence=agentic-index&intelligence-category=open-weights-vs-proprietary), 6.05.2026.](assets/benchmarks.png){.light-island #fig-benchmarks width=100%}
 
 
 Industrial applications go further, rarely requiring only language models or LM-based automation agents. For example, in manufacturing, specialist use cases require dedicated architectures natively built for non-linguistic data. This includes zero-shot visual anomaly detection [@gu2023anomalygptdetectingindustrialanomalies] [@fučka2026anomalyvfmtransformingvision], dense 3D point cloud reconstruction for robotic spatial awareness [@zhou2023uni3dexploringunified3d] [@leroy2024groundingimagematching3d], complex multivariate time series forecasting (e.g., [@liu2026moirai20timeseries], [@ansari2025chronos2univariateuniversalforecasting]), and latent fusion models [@girdhar2023imagebindembeddingspacebind] [@zhu2024languagebindextendingvideolanguagepretraining] [@wang2025omnifuseradaptivemultimodalfusion] capable of mapping arbitrary modalities like thermal, depth, and IMU sensor data into a single joint embedding space. Robotics applications almost exclusively rely on (often proprietary) VLA (vision-language-action) models that require specialized training and optimization [@figure2026]. In materials science and drug discovery, researchers rely heavily on Graph Neural Networks (GNNs) to model complex molecular structures and protein interactions—operating on topological data that fundamentally differs from the sequential tokenization used by standard language models [@Merchantetal2023] [@deng2023chgnetpretraineduniversalneural]. Many of these offerings are available for commercial use cases or under permissive licenses such as MIT. In short, the current closed-source offering of generalist VLMs (vision-language models) often also fall short of the operational reality of many industrial use cases.
@@ -86,8 +89,9 @@ Localized specialization of foundation models will therefore remain necessary, e
 
 This project focuses on compute heterogeneity in industrial setups as one of the key impediments to overcome in collaborative training and fine-tuning of foundation models. Our main effort is to address this through a novel framework for decentralized learning on heterogenous compute for enterprise deployments, described conceptually in @fig-concept. The core research question can be stated as follows:
 
+
 ::: {.content-visible when-format="html"}
-<div style="border: 1px solid black; padding: 1.5em; margin: 1em 0; font-style: italic;">
+<div class="research-question-box">
 {{< include _research_question.qmd >}}
 </div>
 :::
@@ -105,7 +109,21 @@ This project focuses on compute heterogeneity in industrial setups as one of the
 ```
 :::
 
-![Cross-silo federated learning concept for heterogenous compute](assets/concept.svg){#fig-concept width=90%}
+
+
+::: {#fig-concept}
+
+::: {.content-visible when-format="html"}
+![](assets/concept.svg){.light width=90%}
+![](assets/concept-dark.svg){.dark width=90%}
+:::
+
+::: {.content-visible when-format="typst"}
+![](assets/concept.svg){width=90%}
+:::
+
+Cross-silo federated learning concept for heterogenous compute
+:::
 
 #### Core Problems and Requirements
 

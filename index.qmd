@@ -65,25 +65,25 @@ link-citations: true
 ::: {.content-visible when-format="html"}
 ```{=html}
 <div style="margin-top: 1.2em; margin-bottom: 0.5em;">
-  <div style="font-size: 1.6em; font-weight: bold; color: #555555; line-height: 1.2;">
+  <div style="font-size: 1.6em; font-weight: bold; color: var(--heading-1); line-height: 1.2;">
     Next-Generation Infrastructure for Foundation Models
   </div>
-  <div style="font-size: 1.2em; font-weight: bold; color: #777777; line-height: 1.2; margin-top: 1.5em;">
+  <div style="font-size: 1.2em; font-weight: bold; color: var(--heading-4); line-height: 1.2; margin-top: 1.5em;">
     A Framework for Decentralized Learning with Heterogeneous Compute
   </div>
 </div>
 
 <div style="margin-top: 2em;">
   <div style="display: flex; align-items: center; gap: 0.6em; font-size: 0.95em;">
-    <div style="background-color: #f0f0f0; padding: 5px 10px; border-radius: 6px;">
+    <div class="author-box">
       <a href="mailto:mauricio.munoz@ai.se" style="font-weight: bold; text-decoration: none; color: inherit;">Mauricio Muñoz</a>
     </div>
-    <div style="color: #555;">
+    <div style="color: var(--text-main);">
       Senior Research Engineer & Project Lead, AI Sweden | March 2026
     </div>
   </div>
   
-  <div style="border-top: 1.5px solid #c8c8c8; margin-top: 1.2em; margin-bottom: 4em; width: 100%;"></div>
+  <div class="divider-line"></div>
 </div>
 ```
 :::

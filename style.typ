@@ -22,6 +22,7 @@
   } else {
     v(0.75em)
     text(size: 10pt, weight: "bold", fill: rgb("#999999"), it)
+    v(0.3em)
   }
 }
 
