@@ -1,6 +1,6 @@
 // Sleek sans-serif base font, falling back to Arial for Windows
 //#set text(font: ("Inter 18pt", "Segoe UI", "Arial"), fill: rgb("#333333"), tracking: -0.030em, spacing: 120%)
-#set text(font: ("Roboto", "Segoe UI", "Arial"), fill: rgb("#333333"), tracking: -0.020em, spacing: 130%)
+#set text(font: ("Roboto", "Arial"), fill: rgb("#333333"), tracking: -0.020em, spacing: 130%)
 
 #set par(leading: 0.8em)
 
