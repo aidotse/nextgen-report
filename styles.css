@@ -41,6 +41,14 @@
   --algo-bg: #F8F9FA;
   --algo-border: #E0E0E0;
   --algo-hr: #cccccc;
+  --hero-bg-image: url('assets/deep-isf0PELGzBE-unsplash.svg');
+  --hero-text-shadow: 0 2px 2px rgba(0, 0, 0, 0.2), 0 2px 2px rgba(0, 0, 0, 0.2);
+  --hero-overlay-start: rgba(255, 255, 255, 0.1);
+  --hero-overlay-end: rgba(255, 255, 255, 0.1);
+  --hero-text: #ffffff;
+  --hero-subtitle: #ffffffe5;
+  --hero-author-bg: rgba(255, 255, 255, 0.15);
+  --hero-credit-text: rgba(255, 255, 255, 0.6);
 }
 
 /* --- DARK MODE (Triggered by the Quarto toggle) --- */
@@ -85,6 +93,14 @@ body.quarto-dark {
   --algo-bg: #353535;
   --algo-border: #444444;
   --algo-hr: #555555;
+  --hero-bg-image: url('assets/deep-isf0PELGzBE-unsplash.svg'); 
+  --hero-overlay-start: rgba(0, 0, 0, 0.1);
+  --hero-overlay-end: rgba(0, 0, 0, 0.1);
+  --hero-text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 0px 0px rgba(0, 0, 0, 0);
+  --hero-text: #ffffff; 
+  --hero-subtitle: #ffffffe5;
+  --hero-author-bg: rgba(255, 255, 255, 0.15);
+  --hero-credit-text: rgba(255, 255, 255, 0.6);
 }
 
 /* =========================================
@@ -425,4 +441,79 @@ html[data-theme="dark"] img.dark,
 body.quarto-dark img.dark,
 html.quarto-dark img.dark {
   display: inline-block !important;
+}
+
+/* =========================================
+   8. HERO BANNER (HTML Cover)
+   ========================================= */
+.hero-banner {
+  background: linear-gradient(var(--hero-overlay-start), var(--hero-overlay-end)), var(--hero-bg-image);
+  background-size: cover;
+  background-position: center;
+  padding: 4em 3em;
+  border-radius: 12px;
+  margin-top: 1em;
+  margin-bottom: 3em;
+  color: var(--hero-text) !important; 
+  position: relative; 
+}
+
+.hero-banner-title {
+  font-size: 1.6em;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 0.3em;
+  text-shadow: var(--hero-text-shadow) !important;
+}
+
+.hero-banner-subtitle {
+  font-size: 1.3em;
+  font-weight: 500;
+  color: var(--hero-subtitle) !important;
+  margin-bottom: 2.5em;
+  text-shadow: var(--hero-text-shadow) !important;  
+}
+
+/* The Frosted Glass Box */
+.hero-author-box {
+  background-color: var(--hero-author-bg) !important; 
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  backdrop-filter: blur(4px);
+  text-shadow: var(--hero-text-shadow) !important;
+}
+
+/* Adaptive text colors for the bottom row */
+.hero-author-link {
+  font-weight: bold; 
+  text-decoration: none; 
+  color: var(--hero-text) !important;
+}
+
+.hero-author-text {
+  color: var(--hero-subtitle) !important;
+  text-shadow: var(--hero-text-shadow) !important;
+}
+
+/* The Company Logo */
+.hero-logo {
+  position: absolute;
+  bottom: 1em;       
+  right: 1.5em;          
+  max-height: 40px;    
+  width: auto;
+}
+
+.hero-credit {
+  position: absolute;
+  bottom: 0.8em;
+  left: 1em;
+  font-size: 0.7em;
+  color: var(--hero-credit-text) !important;
+}
+
+.hero-credit a {
+  color: var(--hero-credit-text) !important;
+  text-decoration: underline;
 }

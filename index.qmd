@@ -35,55 +35,98 @@ link-citations: true
 
 ::: {.content-visible when-format="typst"}
 ```{=typst}
-// The Title & Subtitle (Styled as raw text, invisible to the TOC)
-#text(size: 16pt, weight: "bold", fill: rgb("#555555"))[Next-Generation Infrastructure for Foundation Models]
-#v(0.5em)
-#text(size: 12pt, weight: "bold", fill: rgb("#777777"))[A Framework for Decentralized Learning with Heterogeneous Compute]
+// Creates a 0-margin page with your image stretched across it
+#page(
+  margin: 0pt,
+  background: image("assets/deep-isf0PELGzBE-unsplash.svg", width: 100%, height: 100%, fit: "cover"),
+  [
+    // 1. THE COMPANY LOGO (Pinned to the Top Right)
+    #place(
+      top + right,
+      dx: -40pt,  // Pushes it 40 points in from the right edge
+      dy: 40pt    // Pushes it 40 points down from the top edge
+    )[
+      // Adjust the width here if your logo feels too large or too small
+      #image("assets/aise.png", width: 80pt) 
+    ]
 
-#v(1em) 
-
-// The Author Block
-#grid(
-  columns: 2,
-  align: horizon,
-  gutter: 0.6em, 
-  box(
-    fill: luma(240), 
-    inset: (x: 10pt, y: 5pt), 
-    radius: 6pt, 
-    link("mailto:mauricio.munoz@ai.se")[*Mauricio Muñoz*]
-  ),
-  [Senior Research Engineer & Project Lead, AI Sweden | March 2026]
+    // 2. THE MAIN TITLE BLOCK (Pinned x% down from the top)
+    #place(
+      top + left,
+      dy: 25%
+    )[
+      // A lighter translucent block (alpha dropped from 200 to 100)
+      #block(
+        width: 100%,
+        fill: rgb(0, 0, 0, 40), 
+        inset: (top: 40pt, bottom: 50pt, left: 40pt, right: 40pt),
+        [
+          #text(size: 28pt, weight: "bold", fill: white)[Next-Generation Infrastructure \ for Foundation Models]
+          #v(0.8em)
+          #text(size: 16pt, weight: "bold", fill: rgb("#ffffffb8"))[A Framework for Decentralized Learning with Heterogeneous Compute]
+          
+          #v(3em) 
+          
+          #grid(
+            columns: 2,
+            align: horizon,
+            gutter: 1.2em, 
+            box(
+              fill: rgb(255, 255, 255, 40), 
+              inset: (x: 12pt, y: 8pt), 
+              radius: 6pt, 
+              link("mailto:mauricio.munoz@ai.se")[#text(fill: white, weight: "bold")[Mauricio Muñoz]]
+            ),
+            text(fill: rgb("#ffffffb8"), size: 11pt)[Senior Research Engineer & Project Lead]
+          )
+        ]
+      )
+    ]
+    
+    // 3. THE IMAGE CREDIT (Pinned to the Bottom Left)
+    #place(
+      bottom + left, 
+      dx: 30pt, 
+      dy: -15pt
+    )[
+      #text(size: 8pt, fill: rgb(255, 255, 255, 150))[
+        Photo by #link("[https://unsplash.com/illustrations/abstract-design-with-flowing-colorful-curves-isf0PELGzBE](https://unsplash.com/illustrations/abstract-design-with-flowing-colorful-curves-isf0PELGzBE)")[Deep] on Unsplash
+      ]
+    ]
+  ]
 )
 
-#v(1em) 
-#line(length: 100%, stroke: 1.2pt + luma(200)) 
-#v(1.0em)
+// Reset the page counter so the next page starts cleanly at Page 1
+#counter(page).update(1)
 ```
 :::
 
 ::: {.content-visible when-format="html"}
 ```{=html}
-<div style="margin-top: 1.2em; margin-bottom: 0.5em;">
-  <div style="font-size: 1.6em; font-weight: bold; color: var(--heading-1); line-height: 1.2;">
+<div class="hero-banner">
+  <div class="hero-banner-title">
     Next-Generation Infrastructure for Foundation Models
   </div>
-  <div style="font-size: 1.2em; font-weight: bold; color: var(--heading-4); line-height: 1.2; margin-top: 1.5em;">
+  <div class="hero-banner-subtitle">
     A Framework for Decentralized Learning with Heterogeneous Compute
   </div>
-</div>
-
-<div style="margin-top: 2em;">
-  <div style="display: flex; align-items: center; gap: 0.6em; font-size: 0.95em;">
-    <div class="author-box">
-      <a href="mailto:mauricio.munoz@ai.se" style="font-weight: bold; text-decoration: none; color: inherit;">Mauricio Muñoz</a>
+  
+  <div style="display: flex; align-items: center; gap: 0.8em; font-size: 0.95em;">
+    <div class="hero-author-box">
+      <a href="mailto:mauricio.munoz@ai.se" class="hero-author-link">Mauricio Muñoz</a>
     </div>
-    <div style="color: var(--text-main);">
-      Senior Research Engineer & Project Lead, AI Sweden | March 2026
+    <div class="hero-author-text">
+      Senior Research Engineer & Project Lead
     </div>
   </div>
+
+  <img src="assets/aise2.svg" class="hero-logo light">
+  <img src="assets/aise2.svg" class="hero-logo dark">
+
+  <div class="hero-credit">
+    Photo by <a href="https://unsplash.com/illustrations/abstract-design-with-flowing-colorful-curves-isf0PELGzBE" target="_blank">Deep</a> on Unsplash
+  </div>
   
-  <div class="divider-line"></div>
 </div>
 ```
 :::
