@@ -125,6 +125,8 @@ link-citations: true
 
   <img src="assets/aise2.svg" class="hero-logo light">
   <img src="assets/aise2.svg" class="hero-logo dark">
+  <!-- Trick to get the Quarto engine to include the asset -->
+  <img src="assets/deep-isf0PELGzBE-unsplash.svg" style="display: none;" aria-hidden="true">
 
   <div class="hero-credit">
     Photo by <a href="https://unsplash.com/illustrations/abstract-design-with-flowing-colorful-curves-isf0PELGzBE" target="_blank">Deep</a> on Unsplash

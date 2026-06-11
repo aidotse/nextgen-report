@@ -459,11 +459,13 @@ html.quarto-dark img.dark {
 }
 
 .hero-banner-title {
-  font-size: 1.6em;
+  /* clamp(MIN_SIZE, IDEAL_SIZE, MAX_SIZE) */
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
   font-weight: bold;
   line-height: 1.2;
   margin-bottom: 0.3em;
   text-shadow: var(--hero-text-shadow) !important;
+  text-wrap: balance;
 }
 
 .hero-banner-subtitle {
