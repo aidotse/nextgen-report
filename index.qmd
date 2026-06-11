@@ -1,4 +1,7 @@
 ---
+project:
+  resources:
+    - "assets/"
 filters:
   - inline.lua
 format: 
