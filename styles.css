@@ -469,11 +469,14 @@ html.quarto-dark img.dark {
 }
 
 .hero-banner-subtitle {
-  font-size: 1.3em;
+  /* Upgrade to responsive clamp(MIN, IDEAL, MAX) */
+  font-size: clamp(1.0rem, 2.5vw, 1.2rem); 
   font-weight: 500;
   color: var(--hero-subtitle) !important;
   margin-bottom: 2.5em;
-  text-shadow: var(--hero-text-shadow) !important;  
+  text-shadow: var(--hero-text-shadow) !important;
+
+  text-wrap: balance;
 }
 
 /* The Frosted Glass Box */
